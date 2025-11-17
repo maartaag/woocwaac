@@ -1,54 +1,35 @@
-# Rock, Paper, Scissors Battle
+# Woooc waaac
 
-The game where rock, paper, and scissors battle with one another.  
-I’ve always seen this more as an **interactive experience** rather than just a viewport of a particle simulation.  
-You can interact, create, destroy, and observe how chaos becomes balance — or not.
+A page where using p5js we try to imitate a groan tube (search it on tik tok to use what are we reffering to). Basically, is a tube that makes a sound when you turn it up or upside down. Our goal was to recreate this behavior digitally using the mobile phone’s accelerometer and sound synthesis.
 
-This project simulates a dynamic world where **rocks, papers, and scissors** move freely and collide following the classic game rules.  
-Each particle represents a character in constant motion, trying to dominate the others.
+🔗 Demo: [woocwaac.vercel.app](https://woocwaac.vercel.app/)
+🔗 Repo: [woocwaac.github](https://github.com/maartaag/woocwaac)
+---
+
+## 🧠 Key Concepts
+- **Accelerometer reading**: capturing `accelerationX/Y/Z` from the device.
+- **Mapping motion to sound**: tilt and shake mapped to pitch, amplitude, and timbre.
+- **Basic synthesis**: oscillators, filters, envelopes.
+- **Audio context management**: `getAudioContext().resume()` triggered by user gesture.
+- **Mobile interface**: start button, mode selector, visual feedback.
 
 ---
 
-## ⚙️ Collision Rules and Visual Effects
-
-- Each element has position, velocity, and direction.
-- Collisions are detected by comparing the distance between two particles and their combined radius.
-- When a collision happens:
-  - If they are the **same type**, they simply bounce and play a soft musical note.
-  - If they are **different**, the winning type transforms the other:
-    - 🪨 Rock beats ✂️ Scissors
-    - ✂️ Scissors beat 📄 Paper
-    - 📄 Paper beats 🪨 Rock
-  - Each transformation triggers a **mini explosion** of particles, creating a dynamic and colorful effect that marks the impact point.
+## 🎨 Sound Design Decisions
+- **Oscillator**: sine wave chosen for smooth timbre.
+- **Envelope**: ADSR envelope to avoid abrupt starts/stops.
+- **Mapping**: accelerometer Y-axis mapped to pitch; movement intensity mapped to amplitude.
+- **Modes**: oscillator mode, audio samples mode, and an Easter Egg mode with particles + special sound.
 
 ---
 
-## Interactive Features
-
-- **Ambient musical tones** that play when objects collide.
-- **Explosion mode** — remove particles inside a circle with a click. You can make the circle bigger or smaller.
-- **Creation modes** — add new rock, paper, or scissors particles interactively.
-- **Speed control slider** to slow down or accelerate the simulation.
-- **Restart button** to quickly reset the battlefield.
-- **Winning sound** that plays when a type completely dominates the screen.
-- **Explosion particles** each time different objects collide for extra visual feedback or when there is a explosion created by user.
+## ⚙️ Technical & Creative Challenges
+- Handling iOS permission requirements (`DeviceMotionEvent.requestPermission`).
+- Ensuring audio is hears, implementing an initial click to activate the audio
+- Avoiding continuous triggering (added state check for “entering vertical”).
+- Designing smooth particle trails and responsive UI on mobile screens.
 
 ---
 
-## 🚧 Difficulties and Future Ideas
-
-Some of the challenges included:
-
-- Maintaining smooth performance with many active particles
-- The sound effects did not reproduce as a loop
-- Responsiveness
-
-**Future improvements or ideas:**
-
-- Upgrading particles (adding health, speed, or resistance).
-- Keeping track of how many rounds each team has won.
-- Introducing intelligent movement (particles chasing their enemies).
-- Adding visual themes or environmental effects (gravity, wind, obstacles).
-- Adding a pause and mute button
-
-Link: https://github.com/maartaag/GameRockPaperScissors/tree/main
+## 💡 Optional Notes
+- AI assistance was used to refine code structure, interface design, and documentation.
